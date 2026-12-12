@@ -43,7 +43,7 @@ export function ExperienceEducationSection() {
             </div>
             {service && service.length > 0 && (
               <div>
-                <h3>Service and leadership</h3>
+                <h3>Service</h3>
                 <dl>
                   {service.map((srv, idx) => (
                     <div className="row" key={idx}>
