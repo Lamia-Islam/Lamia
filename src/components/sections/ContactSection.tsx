@@ -26,7 +26,9 @@ export function ContactSection() {
         <h2 className="label" style={{ marginBottom: "20px" }}>
           Contact
         </h2>
+        <div className="contact-grid">
         <p>{profile.contactNote}</p>
+        <div className="contact-card">
         <a className="mail" href={socialLinks.email}>
           {profile.email}
         </a>
@@ -54,6 +56,8 @@ export function ContactSection() {
         >
           Download CV
         </a>
+        </div>
+        </div>
       </div>
     </section>
   );

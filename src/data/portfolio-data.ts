@@ -48,12 +48,15 @@ export interface PublicationItem {
   venue: string;
   doiUrl?: string;
   doiDisplay?: string;
+  tag?: string;
 }
 
 export interface ExperienceItem {
   role: string;
   org: string;
   period: string;
+  detail?: string;
+  current?: boolean;
 }
 
 export interface EducationItem {
@@ -76,6 +79,7 @@ export interface PortfolioData {
     email: string;
     cvPath: string;
     contactNote: string;
+    currently?: { role: string; org: string }[];
     socialLinks: {
       email: string;
       scholar: string;

@@ -26,6 +26,7 @@ export function Navbar() {
             <li><a href="#about">About</a></li>
             <li><a href="#work">Work</a></li>
             <li><a href="#publications">Publications</a></li>
+            <li><a href="#experience">Experience</a></li>
             <li><a href="/Lamia_Islam_CV.pdf" target="_blank" rel="noopener noreferrer">CV</a></li>
           </ul>
           <ThemeToggle />

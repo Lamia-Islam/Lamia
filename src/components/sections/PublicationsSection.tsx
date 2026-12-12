@@ -1,5 +1,5 @@
 import React from "react";
-import { PORTFOLIO_DATA } from "@/data/portfolio-data";
+import { PORTFOLIO_DATA, type PublicationItem } from "@/data/portfolio-data";
 
 function formatAuthors(authors: string, boldTarget = "L. Islam") {
   const parts = authors.split(boldTarget);
@@ -16,6 +16,28 @@ function formatAuthors(authors: string, boldTarget = "L. Islam") {
   );
 }
 
+function PubList({ items }: { items: PublicationItem[] }) {
+  return (
+    <ul className="pubs">
+      {items.map((pub, idx) => (
+        <li key={pub.id ?? idx}>
+          <div className="pub-top">
+            <span className="pub-authors">{formatAuthors(pub.authors, pub.boldAuthor || "L. Islam")}</span>
+            {pub.tag && <span className="chip">{pub.tag}</span>}
+          </div>
+          <span className="t">{pub.title}</span>
+          <span className="venue">{pub.venue}</span>
+          {pub.doiUrl && (
+            <a className="pub-link" href={pub.doiUrl} target="_blank" rel="noopener noreferrer">
+              {pub.doiDisplay || pub.doiUrl.replace(/^https?:\/\//, "")}
+            </a>
+          )}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 export function PublicationsSection() {
   const { publications, profile } = PORTFOLIO_DATA;
 
@@ -27,50 +49,14 @@ export function PublicationsSection() {
           {publications.underReview && publications.underReview.length > 0 && (
             <>
               <h3 className="pubgroup">Under review</h3>
-              <ul className="pubs">
-                {publications.underReview.map((pub, idx) => (
-                  <li key={idx}>
-                    {formatAuthors(pub.authors, pub.boldAuthor || "L. Islam")}
-                    <span className="t">{pub.title}</span>
-                    <span className="venue">{pub.venue}</span>
-                    {pub.doiUrl && (
-                      <a
-                        href={pub.doiUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        style={{ display: "inline-block", marginTop: "2px" }}
-                      >
-                        {pub.doiDisplay || pub.doiUrl.replace(/^https?:\/\//, "")}
-                      </a>
-                    )}
-                  </li>
-                ))}
-              </ul>
+              <PubList items={publications.underReview} />
             </>
           )}
 
           {publications.published && publications.published.length > 0 && (
             <>
-              <h3 className="pubgroup">Published</h3>
-              <ul className="pubs">
-                {publications.published.map((pub, idx) => (
-                  <li key={idx}>
-                    {formatAuthors(pub.authors, pub.boldAuthor || "L. Islam")}
-                    <span className="t">{pub.title}</span>
-                    <span className="venue">{pub.venue}</span>
-                    {pub.doiUrl && (
-                      <a
-                        href={pub.doiUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        style={{ display: "inline-block", marginTop: "2px" }}
-                      >
-                        {pub.doiDisplay || pub.doiUrl.replace(/^https?:\/\//, "")}
-                      </a>
-                    )}
-                  </li>
-                ))}
-              </ul>
+              <h3 className="pubgroup">Published and accepted</h3>
+              <PubList items={publications.published} />
             </>
           )}
 

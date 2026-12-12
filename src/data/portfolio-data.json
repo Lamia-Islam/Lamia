@@ -13,14 +13,28 @@
       "github": "https://github.com/Lamia-Islam",
       "linkedin": "https://www.linkedin.com/in/lamia-islam-087943232",
       "orcid": "https://orcid.org/0009-0006-2866-5022"
-    }
+    },
+    "currently": [
+      {
+        "role": "Sales Manager",
+        "org": "US Forces Tactical Supply LLC, San Diego (remote)"
+      },
+      {
+        "role": "Research",
+        "org": "Dept. of ICE, Pabna University of Science and Technology"
+      },
+      {
+        "role": "PhD applications",
+        "org": "Positions starting in 2027"
+      }
+    ]
   },
   "about": {
     "lede": "My research centres on reliable, interpretable and inclusive AI for systems that interact with people.",
     "paragraphs": [
       "I have long been curious about why people perceive and respond to the same situation so differently. In AI, this becomes a practical question: how a model forms its judgement of a person, when that judgement can be trusted, and how the system should act when it cannot.",
       "My work spans physiological signal modelling, uncertainty and out-of-distribution detection, medical image analysis, and multi-robot systems, with applications in healthcare and human-centred AI.",
-      "I am a Research Assistant at Pabna University of Science and Technology, Bangladesh, and am seeking PhD positions for 2027."
+      "I work as a Sales Manager at US Forces Tactical Supply LLC, preparing quotations for NATO procurement, and continue my research at Pabna University of Science and Technology, Bangladesh. I am seeking PhD positions for 2027."
     ]
   },
   "featuredProjects": [
@@ -189,6 +203,14 @@
     ],
     "published": [
       {
+        "id": "pub-0",
+        "authors": "L. Islam, M. A. Hossain.",
+        "boldAuthor": "L. Islam",
+        "title": "Victim-Prior Frontier Allocation for Multi-Robot Search: Environment-Dependent Effects and a Geodesic Correction.",
+        "venue": "IEEE ICCIT 2026. Accepted Nov 2026.",
+        "tag": "Accepted"
+      },
+      {
         "id": "pub-1",
         "authors": "L. Islam, M. B. A. Z. Shammo, M. I. Hossain.",
         "boldAuthor": "L. Islam",
@@ -228,14 +250,31 @@
   },
   "experience": [
     {
+      "role": "Sales Manager",
+      "org": "US Forces Tactical Supply LLC, San Diego, USA (remote)",
+      "period": "Dec 2026 - Present",
+      "current": true,
+      "detail": "Prepare quotations for NATO requests for quotation published on the NATO eProcurement portal: source IT and computer hardware from US and European suppliers, compare prices, and build each bid in the company CRM."
+    },
+    {
+      "role": "IELTS and Duolingo English Test Instructor",
+      "org": "Orbit Education, Dhaka",
+      "period": "Nov 2026 - Present",
+      "current": true,
+      "detail": "Teach IELTS Academic and Duolingo English Test preparation classes, online and in person. Also teach IELTS independently online to adult learners."
+    },
+    {
       "role": "Research Assistant",
       "org": "Dept. of ICE, PUST · Supervisor: Prof. Dr. Md. Anwar Hossain",
-      "period": "2026 - Present"
+      "period": "2025 - Present",
+      "current": true,
+      "detail": "Undergraduate thesis on competence-gated driver-state monitoring, now a sole-author manuscript; continued after graduating with multi-robot search work accepted at IEEE ICCIT 2026."
     },
     {
       "role": "Research Assistant",
       "org": "Dept. of ICE, PUST · Supervisor: Dr. Md. Imran Hossain",
-      "period": "2024 - Mar 2026"
+      "period": "2024 - Mar 2026",
+      "detail": "Conference papers on nightmare prediction in children, hepatitis C detection and RFID access control."
     }
   ],
   "education": [

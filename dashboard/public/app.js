@@ -392,9 +392,16 @@ function renderExpEduService() {
           <label>Organization</label>
           <input type="text" class="input exp-org" value="${item.org || ''}">
         </div>
-        <div class="form-group col-span-2">
+        <div class="form-group">
           <label>Period</label>
           <input type="text" class="input exp-period" value="${item.period || ''}">
+        </div>
+        <div class="form-group">
+          <label><input type="checkbox" class="exp-current" ${item.current ? 'checked' : ''}> Current role (shows a "Now" tag)</label>
+        </div>
+        <div class="form-group col-span-2">
+          <label>Description</label>
+          <textarea class="input exp-detail" rows="3">${item.detail || ''}</textarea>
         </div>
       </div>
     `;
@@ -505,6 +512,7 @@ function collectFormData() {
 
   // 1. Profile
   currentData.profile = {
+    ...(currentData.profile || {}),
     name: document.getElementById('prof_name').value.trim(),
     headline: document.getElementById('prof_headline').value.trim(),
     subline: document.getElementById('prof_subline').value.trim(),
@@ -566,8 +574,11 @@ function collectFormData() {
   const urCards = document.querySelectorAll('#pubsUnderReviewContainer .item-card');
   const pubCards = document.querySelectorAll('#pubsPublishedContainer .item-card');
 
+  const oldUR = (currentData.publications && currentData.publications.underReview) || [];
+  const oldPub = (currentData.publications && currentData.publications.published) || [];
   currentData.publications = {
     underReview: Array.from(urCards).map((card, idx) => ({
+      ...(oldUR[idx] || {}),
       id: card.dataset.id || `pub-ur-${idx + 1}`,
       authors: card.querySelector('.ur-authors').value.trim(),
       boldAuthor: 'L. Islam',
@@ -577,6 +588,7 @@ function collectFormData() {
     published: Array.from(pubCards).map((card, idx) => {
       const doi = card.querySelector('.pub-doi').value.trim();
       return {
+        ...(oldPub[idx] || {}),
         id: card.dataset.id || `pub-${idx + 1}`,
         authors: card.querySelector('.pub-authors').value.trim(),
         boldAuthor: 'L. Islam',
@@ -594,6 +606,8 @@ function collectFormData() {
     role: card.querySelector('.exp-role').value.trim(),
     org: card.querySelector('.exp-org').value.trim(),
     period: card.querySelector('.exp-period').value.trim(),
+    detail: card.querySelector('.exp-detail').value.trim(),
+    current: card.querySelector('.exp-current').checked,
   }));
 
   const eduCards = document.querySelectorAll('#eduContainer .item-card');

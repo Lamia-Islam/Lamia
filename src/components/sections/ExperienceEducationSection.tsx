@@ -7,38 +7,43 @@ export function ExperienceEducationSection() {
   return (
     <section className="block" id="experience">
       <div className="wrap grid">
-        <h2 className="label">Experience and education</h2>
-        <div className="cv">
-          <div>
-            <h3>Experience</h3>
-            <dl>
-              {experience.map((exp, idx) => (
-                <div className="row" key={idx}>
-                  <dt>
-                    {exp.role}
-                    <span>{exp.org}</span>
-                  </dt>
-                  <dd>{exp.period}</dd>
+        <h2 className="label">Experience</h2>
+        <div>
+          <ol className="timeline">
+            {experience.map((exp, idx) => (
+              <li key={idx} className={exp.current ? "is-current" : undefined}>
+                <span className="tl-mark" aria-hidden="true"></span>
+                <div className="tl-period">
+                  {exp.period}
+                  {exp.current && <span className="tl-now">Now</span>}
                 </div>
-              ))}
-            </dl>
-          </div>
-          <div>
-            <h3>Education</h3>
-            <dl>
-              {education.map((edu, idx) => (
-                <div className="row" key={idx}>
-                  <dt>
-                    {edu.degree}
-                    <span>{edu.institution}</span>
-                  </dt>
-                  <dd>{edu.period}</dd>
+                <div className="tl-body">
+                  <h3>{exp.role}</h3>
+                  <p className="tl-org">{exp.org}</p>
+                  {exp.detail && <p className="tl-detail">{exp.detail}</p>}
                 </div>
-              ))}
-            </dl>
+              </li>
+            ))}
+          </ol>
+
+          <div className="cv">
+            <div>
+              <h3>Education</h3>
+              <dl>
+                {education.map((edu, idx) => (
+                  <div className="row" key={idx}>
+                    <dt>
+                      {edu.degree}
+                      <span>{edu.institution}</span>
+                    </dt>
+                    <dd>{edu.period}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
             {service && service.length > 0 && (
-              <>
-                <h3>Service</h3>
+              <div>
+                <h3>Service and leadership</h3>
                 <dl>
                   {service.map((srv, idx) => (
                     <div className="row" key={idx}>
@@ -49,7 +54,7 @@ export function ExperienceEducationSection() {
                     </div>
                   ))}
                 </dl>
-              </>
+              </div>
             )}
           </div>
         </div>
