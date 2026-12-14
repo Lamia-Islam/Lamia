@@ -77,6 +77,7 @@ export interface PortfolioData {
     subline: string;
     location: string;
     email: string;
+    emailUniversity?: string;
     cvPath: string;
     contactNote: string;
     currently?: { role: string; org: string }[];

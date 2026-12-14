@@ -32,6 +32,14 @@ export function ContactSection() {
         <a className="mail" href={socialLinks.email}>
           {profile.email}
         </a>
+        {profile.emailUniversity && (
+          <a
+            className="mail mail-alt"
+            href={`mailto:${profile.emailUniversity}`}
+          >
+            {profile.emailUniversity}
+          </a>
+        )}
         <ul className="social-icons">
           {icons.map(({ label, href, Icon, external }) => (
             <li key={label}>

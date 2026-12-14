@@ -959,6 +959,12 @@ section.block {
   word-break: break-word;
 }
 
+.contact .mail-alt {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: clamp(15px, 1.4vw, 17px);
+}
+
 .contact .mail:hover {
   text-decoration-thickness: 2px;
 }
